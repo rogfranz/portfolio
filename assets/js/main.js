@@ -11,6 +11,29 @@ $(document).ready(function() {
 		$('#mobile-menu-btn').find('i').removeClass('ph-x').addClass('ph-list');
 	});
 
+	/* ===== Parallax do Header ===== */
+	const cover = document.querySelector('.cover-image');
+
+	if (cover && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		let ticking = false;
+
+		const updateParallax = () => {
+			// Para de calcular quando o header já saiu da tela
+			const offset = Math.min(window.scrollY, cover.parentElement.offsetHeight);
+			cover.style.transform = `translate3d(0, ${offset * 0.4}px, 0)`;
+			ticking = false;
+		};
+
+		window.addEventListener('scroll', () => {
+			if (!ticking) {
+				ticking = true;
+				window.requestAnimationFrame(updateParallax);
+			}
+		}, { passive: true });
+
+		updateParallax();
+	}
+
 	/* ===== Indicadores de Navegação ===== */
 	$(window).on('scroll', function() {
 		const scrollPos = $(window).scrollTop() + 100;
@@ -62,7 +85,7 @@ $(document).ready(function() {
 			}
 
 			const scrollPercentage = container.scrollLeft / (container.scrollWidth - container.clientWidth);
-			const activeIndex = Math.round(scrollPercentage * 3);
+			const activeIndex = Math.round(scrollPercentage * ($('.scroll-indicator').length - 1));
 
 			$('.scroll-indicator').each(function(index) {
 				if (index === activeIndex) {

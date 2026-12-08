@@ -156,6 +156,7 @@ body {
 	top: 0;
 	left: 0;
 	filter: brightness(0.3);
+	will-change: transform;
 }
 
 /* ===== Utilitários ===== */
